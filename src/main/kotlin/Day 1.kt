@@ -14,19 +14,50 @@
  * limitations under the License.
  */
 
-import kotlin.test.assertEquals
-
 private const val TEST_DATA = """
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
 """
 
 private val TEST_INPUT = stringInput(TEST_DATA)
 
-fun main() {
-    val testInput = TEST_INPUT
-    // assertEquals(TODO(), part1(testInput))
-    // assertEquals(TODO(), part2(testInput))
+private fun List<Int>.sortByFrequency() =
+    this
+        .groupingBy { it }
+        .eachCount()
+        .toList()
+        .sortedBy { it.second }
+        .map { it.first }
 
-    val input = fileInput(1)
-    // assertEquals(TODO(), part1(input))
-    // assertEquals(TODO(), part2(input))
+private fun List<Int>.product() = this.reduce { acc, i ->  acc * i }
+
+fun main() {
+    val testData = TEST_INPUT.integers.sortByFrequency()
+    val testPart1 = testData.takeLast(3).product()
+    val testPart2 = testData.take(3).product()
+    println("Test data: part1=$testPart1, part2=$testPart2")
+
+    val data = dayInput(1).integers.sortByFrequency()
+    val part1 = data.takeLast(3).product()
+    val part2 = data.take(3).product()
+    println("Real data: part1=$part1, part2=$part2")
 }
