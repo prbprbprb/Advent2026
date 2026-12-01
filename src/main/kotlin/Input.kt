@@ -64,19 +64,19 @@ abstract class Input {
 
 fun List<String>.toInts() = map(String::toInt)
 fun List<String>.toLongs() = map(String::toLong)
-fun List<String>.toPairs(delimiter: Char) = map{ it.toPair(delimiter) }
+fun List<String>.toPairs(delimiter: Char = '-') = map{ it.toPair(delimiter) }
 fun List<String>.toLongRanges() = map(String::toLongRange)
 fun List<String>.toPoints() = map(Point::invoke)
 
 fun String.toLongRange(): LongRange {
     val components = split('-')
-    check(components.size == 2)
+    require(components.size == 2)
     return LongRange(components[0].toLong(), components[1].toLong())
 }
 
-fun String.toPair(delimiter: Char): Pair<String, String> {
-    val components = split('-')
-    check(components.size == 2)
+fun String.toPair(delimiter: Char = '-'): Pair<String, String> {
+    val components = split(delimiter)
+    require(components.size == 2)
     return components[0] to components[1]
 }
 
@@ -111,106 +111,8 @@ fun stringInput(string: String) = StringInput(string)
 
 class FileInput(private val filename: String) : Input() {
     override val text: String
-        get() = File(filename).readText()
+        // Filter all blank lines... May come back to bite us later but guards against copy and paste errors
+        get() = File(filename).readText().lines().filterNot { it.isEmpty() }.joinToString("\n")
 }
 
-fun fileInput(day: Int): FileInput {
-    return FileInput("Day $day.txt")
-}
-
-private const val STRING_INPUT = """
-199
-200
-208
-210
-200
-207
-240
-269
-260
-263
-"""
-
-private const val GROUP_INPUT = """
-1
-5
-4
-
-6
-2
-2
-
-3
-3
-4
-"""
-
-private const val WORD_INPUT = """
-1 5 4
-
-6 2
-2
-
-3
-3
-4
-"""
-
-private const val TOKEN_INPUT = """
-1 5 4
-6 2 2
-5 5
-1 1 1 1 1 1 1 1 1 1
-"""
-
-private const val COMMA_INPUT = """
-1,5,4,6,2,2
-5,5,1,1,1,1,1,1,1,1,1,1
-"""
-
-private const val RANGE_INPUT = """
-11-22,95-115,998-1012,1188511880-1188511890,222220-222224,
-1698522-1698528,446443-446449,38593856-38593862,565653-565659,
-824824821-824824827,2121212118-2121212124"""
-
-
-//fun main() {
-//    val stringInput = StringInput(STRING_INPUT)
-//    assertEquals(10, stringInput.strings.count())
-//    assertEquals(10, stringInput.integers.count())
-//    assertEquals(2256, stringInput.integers.sum())
-//    assertEquals(2256L, stringInput.longs.sum())
-//
-//
-//    val fileInput = fileInput(1)
-//    assertEquals(2000, fileInput.strings.count())
-//    assertEquals(2000, fileInput.integers.count())
-//    assertEquals(10242509, fileInput.integers.sum())
-//    assertEquals(10242509L, fileInput.longs.sum())
-//
-//    val groupInput = StringInput(GROUP_INPUT)
-//    for (group in groupInput.stringGroups) {
-//        assertEquals(10, group.sumOf(String::toInt))
-//    }
-//
-//    val wordInput = StringInput(WORD_INPUT)
-//    for (group in wordInput.wordGroups) {
-//        assertEquals(10, group.sumOf(String::toInt))
-//    }
-//
-//    val tokenInput = StringInput(TOKEN_INPUT)
-//    for (tokens in tokenInput.tokens) {
-//        assertEquals(10, tokens.sumOf(String::toInt))
-//    }
-//
-//    val splitGroups = tokenInput.splitGroups(' ')
-//    for (group in splitGroups) {
-//        assertEquals(10, group.sumOf(String::toInt))
-//    }
-//
-//    val split = tokenInput.split(' ')
-//    assertEquals(40, split.sumOf(String::toInt))
-//
-//    val ints = StringInput(COMMA_INPUT).commaIntegers
-//    assertEquals(40, ints.sum())
-//}
+fun dayInput(day: Int): FileInput = FileInput("Day $day.txt")
