@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+import kotlin.test.assertEquals
+
 private const val TEST_DATA = """
 57
 57
@@ -55,9 +57,13 @@ fun main() {
     val testPart1 = testData.takeLast(3).product()
     val testPart2 = testData.take(3).product()
     println("Test data: part1=$testPart1, part2=$testPart2")
+    assertEquals(186276, testPart1)
+    assertEquals(193050, testPart2)
 
     val data = dayInput(1).integers.sortByFrequency()
     val part1 = data.takeLast(3).product()
     val part2 = data.take(3).product()
     println("Real data: part1=$part1, part2=$part2")
+    assertEquals(128108430, part1)
+    assertEquals(511511116, part2)
 }
