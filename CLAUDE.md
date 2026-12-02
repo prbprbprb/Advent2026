@@ -32,12 +32,16 @@ not a permission: an approval prompt never overrides the rules above.
 
 ## Conventions
 
-- Today's puzzle input goes at the top level, e.g. `Day 1.txt`. `fileInput(day)` in `src/main/kotlin/Input.kt`
+- Today's puzzle input goes at the top level, e.g. `Day 1.txt`. `dayInput(day)` in `src/main/kotlin/Input.kt`
   expects it there.
 - Today's solution goes in e.g. `src/main/kotlin/Day 1.kt`. `Day 1.kt` starts as an empty template to copy
   for later days.
 - Each day has its own Kotlin `main` function so it can be run easily from the IDE. Test data lives in a
-  `private const val TEST_DATA` in the same file, and answers are checked with `assertEquals`.
+  `private const val TEST_DATA` in the same file, and answers are checked with `assertEquals`. Answers for both
+  the test data and the real input are committed: the AoC FAQ only asks that puzzle text and inputs stay out.
+- `src/test/kotlin/AllDaysTest.kt` runs every day's `main` as a JUnit dynamic test, so `./gradlew test` re-checks
+  all solved days after a library change. A day is only checked if its `main` asserts its answers. A day with no
+  input file (e.g. a fresh clone) is skipped.
 - Any other file in `src/main/kotlin/` is library code that helps with idioms common in AoC
   (`Input`, `Grid`, `Point`/`Line`, `debug`).
 - Every code file starts with the Apache 2.0 header below. IntelliJ adds it to new files through the
