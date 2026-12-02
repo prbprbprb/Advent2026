@@ -46,9 +46,9 @@ private fun List<Int>.sortByFrequency() =
     this
         .groupingBy { it }
         .eachCount()
-        .toList()
-        .sortedBy { it.second }
-        .map { it.first }
+        .entries
+        .sortedBy { it.value }
+        .map { it.key }
 
 private fun List<Int>.product() = this.reduce { acc, i ->  acc * i }
 
