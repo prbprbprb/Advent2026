@@ -31,14 +31,14 @@ private fun distance(program: String): Int {
     return distance
 }
 
-// Way points in "furthest" order, i.e. if we start on red, then we want all the reds next,
+// Waypoints in "furthest" order, i.e. if we start on red, then we want all the reds next,
 // then when we run out of reds, all the violets etc
 private const val FURTHEST = "rvbgyo"
-private fun rewrite(program: String): String = FURTHEST
+private fun optimise(program: String): String = FURTHEST
     .map { c -> c.toString().repeat(program.count { it == c }) }
     .joinToString(separator = "")
 
-private fun maxDistance(program: String) = distance(rewrite(program))
+private fun maxDistance(program: String) = distance(optimise(program))
 
 fun main() {
     assertEquals(16, distance("obbvb"))
