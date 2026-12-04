@@ -42,10 +42,10 @@ open class Grid<T> (val data:Array<Array<T>>) {
     fun neighbourValues(p: Point) = cardinalNeighbours(p).map { get(it) }
     fun allNeighbourValues(p: Point) = allNeighbours(p).map { get(it) }
 
-    fun getOrElse(p: Point, default: Int = 0) = getOrElse(p.x, p.y, default)
-    fun getOrElse(x: Int, y: Int, default: Int = 0) = if (isInRange(x, y)) get(x, y) else default
+    fun getOrElse(p: Point, default: T) = getOrElse(p.x, p.y, default)
+    fun getOrElse(x: Int, y: Int, default: T) = if (isInRange(x, y)) get(x, y) else default
     fun isInRange(p: Point) = isInRange(p.x, p.y)
-    fun isInRange(x: Int, y: Int) = (x in 0 until xsize) && (y in 0 until ysize)
+    fun isInRange(x: Int, y: Int) = (x in xRange) && (y in yRange)
 
 
     override fun toString(): String = data.map { it.asList().toString() + "\n" }.toString()
