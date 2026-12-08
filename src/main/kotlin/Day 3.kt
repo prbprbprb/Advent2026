@@ -1,5 +1,3 @@
-import kotlin.test.assertEquals
-
 /*
  * Copyright 2026 Pete Bentley
  *
@@ -15,6 +13,8 @@ import kotlin.test.assertEquals
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+import kotlin.test.assertEquals
 
 private const val TEST1 = """
 #.#.#
