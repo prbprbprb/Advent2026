@@ -32,7 +32,6 @@ private const val TEST2 = """
 #####
 """
 
-
 private const val TEST3 = """
 #.###
 .##.#
@@ -55,37 +54,36 @@ private class Forest(data: Array<Array<Char>>) : CharacterGrid(data) {
     private val trees: List<Point> = points().filter { this[it] == '#' }.toList()
     private val treeIndex = trees.groupBy { it.y }
 
-    private fun treesInRange(xleft: Int, ytop: Int): List<Point> {
-        val xrange = IntRange(xleft, xsize)
-        val yrange = IntRange(ytop, ysize)
-        return yrange.flatMap { y ->
+    private fun treesInRange(xrange: IntRange, yrange: IntRange) =
+        yrange.flatMap { y ->
             treeIndex.getOrElse(y) { emptyList() }
                 .filter { p -> p.x in xrange }
-        }
     }
 
-    private fun isSquare(point: Point, candidate: Point): Int {
-        val vector = (candidate - point).rotateRight()
-        val thirdCorner = candidate + vector
+    private fun treesInRange(xleft: Int, ytop: Int, ybottom: Int = ysize - 1) =
+        treesInRange(IntRange(xleft, xsize), IntRange(ytop, ybottom))
+
+    private fun isSquare(firstCorner: Point, secondCorner: Point): Boolean {
+        val vector = (secondCorner - firstCorner).rotateRight()
+        val thirdCorner = secondCorner + vector
         if (isInRange(thirdCorner) && this[thirdCorner] == '#') {
             val fourthCorner = thirdCorner + vector.rotateRight()
             if (isInRange(fourthCorner) && this[fourthCorner] == '#') {
-                return 1
+                return true
             }
         }
-        return 0
+        return false
     }
 
-    private fun countSquares(point: Point) =
-        treeIndex[point.y]!!.filter { it.x > point.x }
-            .sumOf { isSquare(point, it) }
+    fun countSquares() = trees.sumOf { t ->
+        treesInRange(t.x + 1, t.y, t.y)
+            .count { candidate -> isSquare(t, candidate) }
+    }
 
-    private fun countRotatedSquares(point: Point) =
-        treesInRange(point.x + 1, point.y)
-            .sumOf { isSquare(point, it) }
-
-    fun countSquares(): Int = trees.sumOf { countSquares(it) }
-    fun countRotatedSquares() = trees.sumOf { countRotatedSquares(it) }
+    fun countRotatedSquares() = trees.sumOf { t ->
+        treesInRange(t.x + 1, t.y)
+            .count { candidate -> isSquare(t, candidate) }
+    }
 
     companion object {
         operator fun invoke(strings: List<String>)

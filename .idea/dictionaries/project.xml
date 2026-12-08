@@ -2,6 +2,11 @@
   <dictionary name="project">
     <words>
       <w>embiggen</w>
+      <w>xleft</w>
+      <w>xrange</w>
+      <w>ybottom</w>
+      <w>yrange</w>
+      <w>ytop</w>
     </words>
   </dictionary>
 </component>
