@@ -30,6 +30,10 @@ data class Point(val x: Int = 0, val y: Int = 0) {
     fun allNeighbours(): List<Point> = NEIGHBOUR_OFFSETS.map(::plus)
     fun nineBlock() = (-1..1).flatMap { dy -> (-1..1).map { dx -> Point(x + dx, y + dy) }}
 
+    // Vector ops (or rotations about 0,0 for Points)
+    fun rotateRight() = Vector(-y, x)
+    fun rotateLeft() = Vector(y, -x)
+
     companion object {
         operator fun invoke(string: String): Point {
             val (x, y) = string.split(',')
@@ -51,7 +55,6 @@ data class Point(val x: Int = 0, val y: Int = 0) {
         )
 
         private val NEIGHBOUR_OFFSETS = CARDINAL_OFFSETS + DIAGONAL_OFFSETS
-
     }
 }
 

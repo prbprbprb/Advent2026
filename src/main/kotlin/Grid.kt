@@ -119,7 +119,7 @@ open class LongGrid(data: Array<Array<Long>>) : Grid<Long>(data) {
 }
 
 
-class CharacterGrid(data: Array<Array<Char>>) : Grid<Char>(data) {
+open class CharacterGrid(data: Array<Array<Char>>) : Grid<Char>(data) {
     override fun toString(): String = data.joinToString(separator = "\n") { row ->
         row.joinToString(separator = "")
     }
